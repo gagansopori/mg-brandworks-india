@@ -7,6 +7,7 @@ from app.blueprints.home import home_bp
 from app.blueprints.projects import projects_bp
 from app.configs.app_config import settings
 from app.configs.logging_config import LoggerConfig
+from app.utils.content import site_content
 from app.utils.extensions import mail, load_markdown
 
 
@@ -23,6 +24,7 @@ def create_app():
     mail.init_app(app)
     from app.utils.extensions import csrf
     csrf.init_app(app)
+    site_content.init_app(app)
 
     log.info("Application Factory: Backend services and extensions initialized.")
 

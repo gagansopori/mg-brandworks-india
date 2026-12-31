@@ -1,11 +1,13 @@
 from flask import Blueprint, render_template
 
+from app.utils.content import site_content
+
 home_bp = Blueprint('home', __name__)
 
 @home_bp.route('/')
 def index():
-    return render_template('home.html')
+    return render_template('home.html', site=site_content)
 
 @home_bp.route('/home')
 def index_redirect():
-    return render_template('home.html')
+    return render_template('home.html', site=site_content)

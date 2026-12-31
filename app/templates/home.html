@@ -12,8 +12,8 @@ Home | MG Brandworks India&trade;
 <!-- 1. Landing + Intro -->
 <section class="home-landing">
     <div class="landing-content">
-        <h1 class="brand-name">MG<br>BRANDWORKS<br>INDIA&trade;</h1>
-        <h3 class="tagline">let's bring your brand to life...</h3>
+        <h1 class="brand-name">{{ site.brand.name|upper|replace(' ', '<br>'|safe) }}&trade;</h1>
+        <h3 class="tagline">{{ site.brand.tagline }}</h3>
         <div class="hero-buttons">
                 <a href="{{ url_for('projects.index') }}" class="cta-button btn-home-white">Let's Go!</a>
             </div>
