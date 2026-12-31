@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import yaml
@@ -6,6 +7,7 @@ CONTENT_DIR = Path(__file__).resolve().parents[2] / 'content'
 
 # Required fields and their longest length, as agreed in UX-Spec.md
 BRAND = {'name': 30, 'tagline': 60}
+MEMBER = {'name': 40, 'roles': 40, 'bio': 220}
 
 
 class ContentError(ValueError):
@@ -19,6 +21,19 @@ class SiteContent:
         path = CONTENT_DIR / 'site.yaml'
         site = self._read(path)
         self.brand = self._check(site.get('brand'), BRAND, path)
+
+        self.team = [self._load_member(folder) for folder in self._folders('team')]
+        # The only files from the content folder that visitors can open
+        self.images = {m['portrait'] for m in self.team}
+
+    def _load_member(self, folder):
+        path = folder / 'member.yaml'
+        data = self._read(path)
+        member = self._check(data, MEMBER, path)
+        member['portrait'] = self._image(folder, 'portrait.jpg', 'portrait.png')
+        member['portrait_alt'] = data.get('portrait_alt') or f"Portrait of {member['name']}"
+        member['linkedin'] = data.get('linkedin')
+        return member
 
     @staticmethod
     def _read(path):
@@ -38,6 +53,21 @@ class SiteContent:
                 raise ContentError(f"{path}: '{field}' is {len(text)} characters, the limit is {limit}.")
             checked[field] = text
         return checked
+
+    @staticmethod
+    def _folders(kind):
+        """Folders named like 01-short-name. The number sets the order."""
+        folders = sorted(p for p in (CONTENT_DIR / kind).glob('*') if re.fullmatch(r'\d\d-[a-z0-9-]+', p.name))
+        if not 1 <= len(folders) <= 6:
+            raise ContentError(f"content/{kind} needs 1 to 6 folders named like 01-name, found {len(folders)}.")
+        return folders
+
+    @staticmethod
+    def _image(folder, *names):
+        for name in names:
+            if (folder / name).is_file():
+                return (folder / name).relative_to(CONTENT_DIR).as_posix()
+        raise ContentError(f"{folder}: {names[0]} is missing.")
 
 
 site_content = SiteContent()

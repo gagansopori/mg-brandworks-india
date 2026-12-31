@@ -6,6 +6,7 @@ Home | MG Brandworks India&trade;
 
 {% block extra_css %}
     <link href="{{ url_for('static', filename='css/home.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/home-sections.css') }}" rel="stylesheet">
 {% endblock %}
 
 {% block body %}
@@ -21,18 +22,21 @@ Home | MG Brandworks India&trade;
 </section>
 
 <!-- 2. About the Founder + Team-->
-<section class="home-about">
+{% for member in site.team %}
+<section class="home-about {{ 'flipped' if loop.index is even }}">
     <div class="hero-left">
         <div class="hero-title-area">
-            <h2 class="personnel-name">Manasi Gaur</h2>
-            <h2 class="brand-position">founder, ceo, lead-designer</h2>
+            <h2 class="personnel-name">{{ member.name }}</h2>
+            <h2 class="brand-position">{{ member.roles }}</h2>
         </div>
 
         <div class="hero-subtitle-area">
             <p class="about-brief">
-                Expertise in enterprise microservices and minimalist e-ink interface design,
-                blending technical precision with aesthetic clarity.
+                {{ member.bio }}
             </p>
+            {% if member.linkedin %}
+            <a href="{{ member.linkedin }}" class="social-icon" target="_blank" rel="noopener" aria-label="{{ member.name }} on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            {% endif %}
             <div class="hero-buttons">
                 <a href="{{ url_for('about.index') }}" class="cta-button btn-home-azure">Learn More</a>
             </div>
@@ -41,10 +45,11 @@ Home | MG Brandworks India&trade;
 
     <div class="hero-right">
         <div class="portrait-box">
-            <img src="{{ url_for('static', filename='images/founder.png') }}" alt="Founder" class="portrait-img">
+            <img src="{{ url_for('home.content_image', filename=member.portrait) }}" alt="{{ member.portrait_alt }}" class="portrait-img">
         </div>
     </div>
 </section>
+{% endfor %}
 
 <!-- 3. Services Overview -->
 <section class="home-services">

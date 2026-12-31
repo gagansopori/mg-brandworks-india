@@ -1,0 +1,10 @@
+/* Home sections that had no styles yet: services, quick-pick tiles, and every
+   second team member. Nothing here restyles what home.css already covers. */
+
+/* EVERY SECOND TEAM MEMBER: photo left, text right, colors swapped */
+.flipped { background-color: var(--muted-beige); }
+.flipped .personnel-name { color: var(--muted-azure); }
+.flipped .brand-position, .flipped .about-brief { color: var(--brand-slate); }
+@media (min-width: 993px) {
+    .flipped { flex-direction: row-reverse; }
+}
