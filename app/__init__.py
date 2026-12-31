@@ -7,23 +7,24 @@ from app.blueprints.home import home_bp
 from app.blueprints.media import media_bp
 from app.blueprints.projects import projects_bp
 from app.configs.app_config import settings
-from app.configs.logging_config import LoggerConfig
-from app.utils.content import load_content
+from app.configs.logging_config import log, logger_config
+from app.utils.content import ContentError, load_content
 from app.utils.extensions import csrf, limiter, mail
 from app.utils.template_helpers import register_helpers
 
 
 def create_app(overrides=None):
-
-    LoggerConfig.setup(log_level='INFO')
-    log = LoggerConfig.get_logger(__name__)
-
     app = Flask(__name__)
     app.config.from_mapping(settings.flask_config)
     app.config.update(overrides or {})
+    logger_config.init_app(app)
 
     # Fails here, with a plain message, if a content file breaks the contract
-    app.extensions['content'] = load_content(app.config['CONTENT_DIR'])
+    try:
+        app.extensions['content'] = load_content(app.config['CONTENT_DIR'])
+    except ContentError as e:
+        log.critical(f"Content: {e}")
+        raise
 
     mail.init_app(app)
     csrf.init_app(app)

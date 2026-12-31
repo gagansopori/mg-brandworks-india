@@ -27,6 +27,15 @@ It does not check photo size yet.
 - `gcs_config.py`, `style.css` (no page used it) and `resources/markdown/` are gone. Page text is in `content/`.
 - `contact-bg.jpg` is resized from 7360px to 1920px wide so it loads quickly on phones.
 
+## Logs
+
+Everything goes to `logs/app.log` and the console. Set `LOG_FILE` to write elsewhere. A new file starts at 1 MB and five old ones are kept. To log from any file:
+
+    from app.configs.logging_config import log
+    log.info("What happened")
+
+Never log what a visitor typed, or their email or IP address.
+
 ## Tests
 
     venv/bin/pip install -r requirements-dev.txt

@@ -15,6 +15,13 @@ ENQUIRY = {'name': 'Asha', 'email': 'asha@example.com', 'subject': 'Brand Strate
            'message': 'Hello, I need a new brand.'}
 
 
+@pytest.fixture(autouse=True)
+def log_file(tmp_path, monkeypatch):
+    path = tmp_path / 'logs' / 'app.log'
+    monkeypatch.setenv('LOG_FILE', str(path))
+    return path
+
+
 @pytest.fixture
 def content(tmp_path):
     return Path(shutil.copytree(CONTENT, tmp_path / 'content'))
@@ -107,11 +114,36 @@ def test_production_names_missing_settings(monkeypatch):
         settings.flask_config
 
 
-def test_crash_shows_branded_page():
+def test_crash_shows_branded_page_and_is_logged(log_file):
     app = create_app({'PROPAGATE_EXCEPTIONS': False})
     app.add_url_rule('/crash', view_func=lambda: 1 / 0)
     reply = app.test_client().get('/crash')
     assert reply.status_code == 500 and 'Something went wrong' in reply.text
+    assert 'ZeroDivisionError' in log_file.read_text()
+
+
+def test_every_event_reaches_the_file_without_visitor_details(log_file):
+    client = make_client()
+    for _ in range(6):
+        client.post('/contact', data=ENQUIRY)
+    make_client(TURNSTILE_SECRET_KEY='x').post('/contact', data=ENQUIRY)
+    text = log_file.read_text()
+    assert text.count('site ready') == 2
+    assert text.count('email_service.send_email') == 5
+    assert text.count('Rate limit: enquiry blocked') == 1
+    assert text.count('Turnstile: enquiry blocked') == 1
+    for private in (ENQUIRY['name'], ENQUIRY['email'], ENQUIRY['message'], '127.0.0.1'):
+        assert private not in text
+
+
+def test_broken_content_is_logged_and_bad_log_path_does_not_stop_the_site(log_file, content, tmp_path, capsys):
+    edit(content / 'site.yaml', 'name: MG Brandworks India', 'name:')
+    with pytest.raises(ContentError):
+        make_client(CONTENT_DIR=str(content))
+    assert "'name' is missing" in log_file.read_text()
+    (tmp_path / 'blocked').write_text('')
+    assert make_client(LOG_FILE=str(tmp_path / 'blocked' / 'app.log')).get('/').status_code == 200
+    assert 'console only' in capsys.readouterr().out
 
 
 def test_rate_limit():

@@ -36,6 +36,8 @@ class ApplicationConfig:
             'PRODUCTION': production,
             # Outside production a throwaway key is fine: it only resets open forms on restart
             'SECRET_KEY': env('SECRET_KEY') or secrets.token_hex(32),
+            'LOG_FILE': env('LOG_FILE') or str(PROJECT_ROOT / 'logs' / 'app.log'),
+            'LOG_LEVEL': env('LOG_LEVEL') or 'INFO',
             'CONTENT_DIR': env('CONTENT_DIR') or str(PROJECT_ROOT / 'content'),
             'MAIL_SERVER': env('MAIL_SERVER') or None,
             'MAIL_PORT': int(env('MAIL_PORT') or 587),

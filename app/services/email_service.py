@@ -1,11 +1,8 @@
-import logging
-
 from flask import current_app
 from flask_mail import Message
 
+from app.configs.logging_config import log
 from app.utils.extensions import mail
-
-log = logging.getLogger(__name__)
 
 
 class EmailService:

@@ -1,5 +1,7 @@
 from flask import Blueprint, render_template
 
+from app.configs.logging_config import log
+
 errors_bp = Blueprint('errors', __name__)
 
 
@@ -17,6 +19,7 @@ def page_not_found(e):
 
 @errors_bp.app_errorhandler(429)
 def too_many_requests(e):
+    log.warning("Rate limit: enquiry blocked, too many messages from one visitor.")
     return render_template('error.html', heading="Too many messages",
                            message="You've sent a few messages already. Please try again in an hour."), 429
 
