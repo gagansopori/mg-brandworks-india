@@ -1,8 +1,7 @@
 {% extends "base.html" %}
 
-{% block title %}
-Contact | MG&trade; Brandworks India
-{% endblock %}
+{% block title %}Contact | {{ site.brand.name }}&trade;{% endblock %}
+{% block body_class %}on-dark{% endblock %}
 
 {% block extra_css %}
     <link href="{{ url_for('static', filename='css/contact.css') }}" rel="stylesheet">
@@ -13,83 +12,69 @@ Contact | MG&trade; Brandworks India
     <div class="contact-split-layout">
 
         <div class="contact-info-panel">
-            <h1 class="brand-name">Work with me.</h1>
-            <div class="markdown-content">
-                <p>lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                   Donec vel sapien eget nunc efficitur efficitur.
-                   Sed at ligula a enim efficitur convallis.
-                   Curabitur ac odio a nisl fermentum commodo.
-                   Nulla facilisi.
-                   Donec in felis sed nisi convallis tincidunt.
-                </p>
-            </div>
+            <h1 class="brand-name">{{ site.contact.heading }}</h1>
+            <p>{{ site.contact.intro }}</p>
 
             <div class="mini-contact-grid">
-                <a href="https://www.linkedin.com/company/mgbrandworksindia/" target="_blank" aria-label="LinkedIn">
-                    <i class="fa-brands fa-linkedin"></i>
-                </a>
-                <a href="https://www.instagram.com/direct/t/mg.brandworks.ind/" target="_blank" aria-label="Instagram">
-                    <i class="fa-brands fa-instagram"></i>
-                </a>
-                <a href="https://www.youtube.com/@MGBrandworksIndia" target="_blank" aria-label="YouTube">
-                    <i class="fa-brands fa-youtube"></i>
-                </a>
+                {% if site.social.linkedin %}<a class="is-linkedin" href="{{ site.social.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ brand_icon('linkedin') }}</a>{% endif %}
+                {% if site.instagram_dm %}<a class="is-instagram" href="{{ site.instagram_dm }}" target="_blank" rel="noopener" aria-label="Message us on Instagram">{{ brand_icon('instagram') }}</a>{% endif %}
+                {% if site.social.youtube %}<a class="is-youtube" href="{{ site.social.youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{{ brand_icon('youtube') }}</a>{% endif %}
             </div>
         </div>
 
         <div class="contact-form-panel">
-            <div class="form-wrapper">
-                <h3>Send me a Direct Message</h3>
-                {% with messages = get_flashed_messages(with_categories=true) %}
-                    {% if messages %}
-                        <div class="flash-messages">
-                            {% for category, message in messages %}
-                                <div class="alert alert-{{ category }}">
-                                    {{ message }}
-                                </div>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                {% endwith %}
+            <h2 class="form-heading">Send me a Direct Message</h2>
 
-                <form id="contact-form" method="POST" action="{{ url_for('contact.index') }}">
-                    {{ form.hidden_tag() }} <div class="form-group">
-                        <label for="name">Full Name</label>
-                        <input type="text" id="name" name="name" placeholder="Full Name" required value="{{ form.name.data or '' }}">
-                        {% if form.name.errors %}
-                            <span class="text-danger">{{ form.name.errors[0] }}</span>
-                        {% endif %}
-                    </div>
+            <form id="contact-form" method="POST" action="{{ url_for('contact.index', _anchor='contact-form') }}">
+                {% for category, message in get_flashed_messages(with_categories=true) %}
+                <div class="alert alert-{{ category }}" role="status">{{ message }}</div>
+                {% endfor %}
 
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" placeholder="name@company.com" required value="{{ form.email.data or '' }}">
-                        {% if form.email.errors %}
-                            <span class="text-danger">{{ form.email.errors[0] }}</span>
-                        {% endif %}
-                    </div>
+                {{ form.hidden_tag() }}
+                {% macro error(field) %}{% if field.errors %}<span class="text-danger" id="{{ field.name }}-error">{{ field.errors[0] }}</span>{% endif %}{% endmacro %}
+                {% macro described(field) %}{% if field.errors %}aria-invalid="true" aria-describedby="{{ field.name }}-error"{% endif %}{% endmacro %}
 
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <select id="subject" name="subject">
-                            <option value="Branding Inquiry" {% if form.subject.data == 'Branding Inquiry' %}selected{% endif %}>Branding Inquiry</option>
-                            <option value="Collaboration" {% if form.subject.data == 'Collaboration' %}selected{% endif %}>Collaboration</option>
-                            <option value="Other" {% if form.subject.data == 'Other' %}selected{% endif %}>Other</option>
-                        </select>
-                    </div>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Full Name" autocomplete="name" required minlength="2" maxlength="50" value="{{ form.name.data or '' }}" {{ described(form.name) }}>
+                    {{ error(form.name) }}
+                </div>
 
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
-                        {% if form.message.errors %}
-                            <span class="text-danger">{{ form.message.errors[0] }}</span>
-                        {% endif %}
-                    </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="name@company.com" autocomplete="email" required value="{{ form.email.data or '' }}" {{ described(form.email) }}>
+                    {{ error(form.email) }}
+                </div>
 
-                    <button type="submit" class="cta-button btn-contact-gold" id="submit-btn">Submit</button>
-                </form>
-            </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject" {{ described(form.subject) }}>
+                        {% for choice in form.subject.choices %}
+                        <option {{ 'selected' if form.subject.data == choice }}>{{ choice }}</option>
+                        {% endfor %}
+                    </select>
+                    {{ error(form.subject) }}
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required minlength="10" maxlength="1000" {{ described(form.message) }}>{{ form.message.data or '' }}</textarea>
+                    {{ error(form.message) }}
+                </div>
+
+                {% if config.TURNSTILE_SITE_KEY %}
+                <!-- Stays invisible unless Cloudflare needs the visitor to click. Checked in app/utils/turnstile.py -->
+                <div class="cf-turnstile" data-sitekey="{{ config.TURNSTILE_SITE_KEY }}" data-appearance="interaction-only"></div>
+                {% endif %}
+
+                <button type="submit" class="cta-button btn-contact-gold" id="submit-btn">Submit</button>
+                <p class="privacy-note">We use your details only to reply to you. They go straight to our inbox and are not stored on this website.</p>
+            </form>
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+{% if config.TURNSTILE_SITE_KEY %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
 {% endblock %}

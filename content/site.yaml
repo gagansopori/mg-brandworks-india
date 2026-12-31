@@ -1,0 +1,22 @@
+# Site-wide text. Limits: name 30, tagline 60, cta heading 40, cta text 160,
+# contact heading 40, contact intro 300 characters.
+# stand_in lists fields that still need real wording. Remove a field once it is final.
+stand_in: [cta.heading, cta.text, contact.intro]
+
+brand:
+  name: MG Brandworks India
+  tagline: let's bring your brand to life...
+
+# Leave a link blank to hide its icon
+social:
+  instagram: https://www.instagram.com/mg.brandworks.ind/
+  youtube: https://www.youtube.com/@MGBrandworksIndia
+  linkedin: https://www.linkedin.com/company/mgbrandworksindia/
+
+cta:
+  heading: Let's grow your brand
+  text: Tell us about your brand. We reply within 48 hours.
+
+contact:
+  heading: Work with me.
+  intro: Tell me a little about your brand and what you need. A few lines are enough to get started.

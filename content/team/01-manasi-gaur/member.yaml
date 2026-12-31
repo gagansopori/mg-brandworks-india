@@ -1,0 +1,8 @@
+# Limits: name 40, roles 40, bio 220 characters. Photo: portrait.jpg, 4:5, at least 800px wide.
+stand_in: [bio]
+
+name: Manasi Gaur
+roles: founder, ceo, lead-designer
+bio: >
+  Brand manager and designer. I help businesses decide what they stand for,
+  then make sure it shows everywhere people meet them.

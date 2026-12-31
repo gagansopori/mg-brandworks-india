@@ -1,7 +1,9 @@
 {% extends "base.html" %}
-{% block title %}
-My Projects | MG Brandworks India&trade;
-{% endblock %}
+{% block title %}Projects | {{ site.brand.name }}&trade;{% endblock %}
 {% block body %}
-{{ content|safe }}
+<!-- Layout to be agreed. Shows the markdown file for now. -->
+<section class="simple-page">
+    <div class="simple-page-text">{{ content|safe }}</div>
+    <a href="{{ url_for('contact.index') }}" class="cta-button btn-home-white">Let's Talk</a>
+</section>
 {% endblock %}

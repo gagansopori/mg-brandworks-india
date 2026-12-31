@@ -1,31 +1,35 @@
 import logging
+
+from flask import current_app
 from flask_mail import Message
+
 from app.utils.extensions import mail
 
 log = logging.getLogger(__name__)
 
+
 class EmailService:
     def __init__(self, user_data):
-        self.user_data = user_data
-        self.subject = user_data.get('subject')
-        self.sender_name = user_data.get('name')
-        self.sender_email = user_data.get('email')
-        self.body_content = user_data.get('message')
+        # Collapse line breaks so nothing can be smuggled into the email headers
+        self.sender_name = ' '.join(user_data['name'].split())
+        self.sender_email = user_data['email'].strip()
+        self.subject = user_data['subject']
+        self.body_content = user_data['message']
 
     def send_email(self):
-        """
-        Sends an email based on the dynamic payload from the contact form.
-        """
+        """Forwards an enquiry. Sent from the site's own address, with the visitor in Reply-To."""
         msg = Message(
-            subject=self.subject,
-            sender=(self.sender_name, self.sender_email),
-            recipients=["admin@mgbrandworks.in"]  # This can also come from app_config
+            subject=f"Website enquiry: {self.subject}",
+            recipients=[current_app.config['CONTACT_RECIPIENT']],
+            reply_to=self.sender_email,
+            body=f"From: {self.sender_name} <{self.sender_email}>\n"
+                 f"Subject: {self.subject}\n\n{self.body_content}",
         )
-        msg.body = f"Message from {self.sender_name}:\n\n{self.body_content}"
         try:
             mail.send(msg)
-            log.info(f"Email Service: Successfully sent email with subject: '{self.subject}'")
+            log.info("Email Service: enquiry sent.")
             return True
         except Exception as e:
-            log.error(f"Email Service: Failed to send email. Error: {str(e)}")
+            # The type only: mail server errors can repeat the visitor's address
+            log.error(f"Email Service: failed to send enquiry ({type(e).__name__}).")
             return False

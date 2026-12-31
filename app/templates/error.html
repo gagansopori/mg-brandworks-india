@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} | {{ site.brand.name }}&trade;{% endblock %}
+{% block body %}
+<section class="simple-page">
+    <div class="simple-page-text">
+        <h1>{{ heading }}</h1>
+        <p>{{ message }}</p>
+    </div>
+    <a href="{{ url_for('home.index') }}" class="cta-button btn-home-white">Back to Home</a>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+# Limits: title 30, tile_label 18, summary 140, highlights up to 3 lines of 40 characters.
+# tint: azure, gold, peach, mint, lilac or rose
+stand_in: [highlights]
+
+title: Brand Strategy
+tile_label: Brand Strategy
+tint: gold
+summary: Crafting unique brand identities that resonate with your audience and drive engagement.
+highlights:
+  - Positioning
+  - Brand voice
+  - Competitor audit
+featured: yes
