@@ -14,7 +14,8 @@
 /* SECTION 1: BRAND LANDING (Full Screen, Centered) */
 .home-landing {
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -27,15 +28,18 @@
 .landing-content .brand-name {
     font-family: 'Anton', sans-serif;
     color: var(--muted-azure);
-    font-size: 5.5rem; /* Slightly larger for the solo impact */
+    text-transform: uppercase;
+    font-size: clamp(2.1rem, 11.5vw, 5.5rem); /* Slightly larger for the solo impact */
     font-weight: 500;
     letter-spacing: 0.2em;
     line-height: 1.1;
+    margin: 0;
+    margin-right: -0.2em; /* Letter spacing adds a gap after the last letter */
 }
 
 .landing-content .tagline {
     color: var(--brand-slate);
-    font-size: 1.6rem;
+    font-size: clamp(1.1rem, 4.5vw, 1.6rem);
     font-weight: 300;
     letter-spacing: 0.15em;
     margin-top: 30px;
@@ -45,6 +49,7 @@
 .home-about {
     width: 100%;
     height: 100vh;
+    min-height: 620px;
     display: flex;
     background-color: var(--muted-azure); /* Differentiated from Section 1 */
     overflow: hidden;
@@ -70,7 +75,7 @@
 
 .personnel-name {
     font-family: 'Anton', sans-serif;
-    font-size: 4.5rem;
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
     font-weight: 500;
     color: var(--muted-gold);
     text-transform: uppercase;
@@ -111,41 +116,76 @@
     margin-bottom: 40px; /* Distance from the bottom of the section */
 }
 
-.cta-button {
-    padding: 12px 30px;
-    text-decoration: none;
-    text-transform: uppercase;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    transition: all 0.3s ease !important;
-    display: inline-block; /* Ensures padding works correctly */
-}
-
-.btn-home-white {
-    background-color: var(--brand-gold);
-    color: #5e5d5f;
-    border: 1px solid var(--brand-slate);
-    border-radius: 50px;
-}
-
 .btn-home-azure {
     background-color: var(--brand-azure);
     color: #ffffff;
-    border: 1px solid var(--brand-slate);
-    border-radius: 50px;
 }
 
-/* HOVERS */
-.cta-button:hover {
-    background-color: var(--brand-gold);
-    color: #ffffff;
-    transform: translateY(-3px);
+/* Every second person: photo left, text right, colors swapped */
+.flipped { flex-direction: row-reverse; background-color: var(--muted-beige); }
+.flipped .hero-left { padding-left: 0; padding-right: 5%; }
+.flipped .personnel-name { color: var(--muted-azure); }
+.flipped .brand-position, .flipped .about-brief { color: var(--brand-slate); }
+
+.member-linkedin { display: inline-block; padding: 8px; font-size: 1.5rem; color: var(--muted-gold); }
+.flipped .member-linkedin { color: var(--muted-azure); }
+
+/* SERVICE COLORS: --tint is the pastel, --edge the deeper shade on the tile side */
+.tint-azure { --tint: #cdeff5; --edge: #37cae3; }
+.tint-gold  { --tint: #ffedc2; --edge: #ffcc05; }
+.tint-peach { --tint: #ffdfc4; --edge: #fb8500; }
+.tint-mint  { --tint: #d3f0dd; --edge: #4fb477; }
+.tint-lilac { --tint: #e3dcf7; --edge: #9279d6; }
+.tint-rose  { --tint: #fbd9df; --edge: #e4738a; }
+
+.line-icon {
+    display: block;
+    fill: none;
+    stroke: var(--brand-slate);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-/* SECTION 3: APPOINTMENT/CONTACT (Centered) */
+/* SECTION 3: SERVICES */
+.home-services { background-color: var(--muted-beige); color: var(--brand-slate); padding: 100px 5%; }
+.home-services.on-white { background-color: var(--white); }
+
+.services-heading {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2.2rem, 7vw, 3.5rem);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--muted-azure);
+    margin: 0 0 60px;
+}
+.services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 60px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.service-card { flex: 0 1 calc((100% - 100px) / 3); }
+.service-symbol {
+    width: 150px; height: 150px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background-color: var(--tint);
+}
+.service-symbol .line-icon { width: 76px; }
+.service-title { font-size: 1.35rem; font-weight: 600; margin: 26px 0 10px; }
+.service-description { line-height: 1.6; margin: 0; }
+.service-highlights { margin: 18px 0 0; padding: 0; list-style: none; line-height: 1.5; }
+.service-highlights li { padding: 8px 0; border-top: 1px solid rgba(44, 44, 46, 0.15); }
+
+/* SECTION 4: CALL TO ACTION */
 .home-contact {
-    width: 100%;
-    height: 80vh; /* Slightly shorter than full screen */
+    min-height: 80vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -153,32 +193,50 @@
     background-color: var(--brand-slate); /* High contrast distinction */
     color: #ffffff;
     text-align: center;
-    padding: 0 10%;
+    padding: 90px 20px;
 }
-
-.home-contact .section-heading {
+.section-heading {
     color: var(--brand-gold);
-    font-size: 2.5rem;
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
     letter-spacing: 0.1em;
+    margin: 0;
 }
+.cta-text { max-width: 600px; margin: 20px 0 36px; font-size: 1.1rem; line-height: 1.6; opacity: 0.8; }
 
-.lorem-text {
-    max-width: 600px;
-    margin: 20px 0 40px 0;
-    font-size: 1.1rem;
-    opacity: 0.8;
-}
+.btn-home-gold { background-color: var(--brand-gold); color: var(--brand-black); }
+.btn-home-gold:hover { background-color: #ffffff; color: var(--brand-black); }
 
-/* BUTTONS (Preserving your existing classes) */
-.btn-home-gold {
-    background-color: var(--brand-gold);
-    color: var(--brand-black);
+/* Mahjong tiles: an ivory face on a thick colored back */
+.tiles-label { margin: 56px 0 22px; opacity: 0.8; }
+.tiles { display: flex; justify-content: center; gap: clamp(12px, 3vw, 28px); }
+.tile {
+    width: clamp(82px, 26vw, 150px);
+    aspect-ratio: 1;
+    padding: 7px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #ffffff, #f6ecd6);
+    box-shadow: 0 5px 0 #e2d3b1, 0 13px 0 var(--edge), 0 22px 22px rgba(0, 0, 0, 0.4);
+    color: var(--brand-slate);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.tile-face {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 9px;
+    background-color: var(--tint);
+}
+.tile .line-icon { width: 38%; }
+.tile-label { font-size: clamp(0.72rem, 2.9vw, 0.88rem); font-weight: 600; line-height: 1.2; padding: 0 4px; }
+.tile:hover { transform: translateY(-6px); }
+.tile:active { transform: translateY(8px); box-shadow: 0 2px 0 #e2d3b1, 0 5px 0 var(--edge), 0 8px 10px rgba(0, 0, 0, 0.4); }
 
-.btn-home-gold:hover {
-    background-color: #ffffff;
-    transform: translateY(-3px);
-}
+.dm-link { margin-top: 52px; padding: 10px; color: #63d0e3; text-underline-offset: 4px; }
+.dm-link:hover { color: #ffffff; }
 
 /* PORTRAIT BOX (Preserving your exact 80/90 specs) */
 .portrait-box {
@@ -196,11 +254,29 @@
 
 /* RESPONSIVENESS */
 @media (max-width: 992px) {
-    .home-about {
-        flex-direction: column;
+    /* Photo, name, roles, bio, button: centered, for every person */
+    .home-about, .home-about.flipped {
+        flex-direction: column-reverse;
         height: auto;
+        min-height: 0;
+        padding: 70px 6% 40px;
     }
-    .hero-left, .hero-right {
-        padding: 80px 5%;
+    .home-about .hero-left, .home-about .hero-right {
+        flex: none;
+        height: auto;
+        padding: 0;
     }
+    .portrait-box { width: 60%; max-width: 380px; height: auto; aspect-ratio: 4 / 5; }
+    .personnel-name { margin-top: 28px; }
+    .about-brief { max-width: 560px; margin: 22px auto 30px; }
+}
+
+@media (max-width: 768px) {
+    .home-services { padding: 70px 6%; }
+    .services-heading { margin-bottom: 40px; }
+    .services-grid { flex-direction: column; gap: 44px; }
+    .service-card { display: flex; gap: 20px; }
+    .service-symbol { flex: none; width: 84px; height: 84px; }
+    .service-symbol .line-icon { width: 44px; }
+    .service-title { font-size: 1.2rem; margin: 0 0 8px; }
 }

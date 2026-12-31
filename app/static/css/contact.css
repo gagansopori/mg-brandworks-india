@@ -4,7 +4,7 @@
     align-items: center;
     justify-content: center;
     background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
-                url('/static/images/contact-bg.jpg') no-repeat center center/cover;
+                url('../images/contact-bg.jpg') no-repeat center center/cover;
     padding: 100px 20px;
 }
 
@@ -20,12 +20,15 @@
     padding: 0 50px;
 }
 
-.contact-info-panel { flex: 1.2; text-align: left; color: #708090; max-width: 500px; }
+.contact-info-panel { flex: 1.2; text-align: left; color: #a9b6c2; max-width: 500px; line-height: 1.6; }
 
 .contact-info-panel .brand-name {
     color: #ffffff;
-    font-size: 3.5rem;
-    margin-bottom: 1.5rem;
+    font-size: clamp(2.6rem, 8vw, 3.5rem);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    margin: 0 0 1.5rem;
     text-transform: lowercase;
 }
 
@@ -56,6 +59,9 @@
     outline: none;
     transition: all 0.3s ease;
 }
+.form-heading { margin: 0 0 28px; font-size: 1.2rem; }
+.text-danger { display: block; margin-top: 6px; font-weight: 600; color: #7a0f0c; }
+.privacy-note { margin: 24px 0 0; font-size: 0.85rem; line-height: 1.5; text-align: center; color: var(--brand-slate); }
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
@@ -76,13 +82,13 @@
     margin: 30px auto 0 auto;
     display: flex;
 }
-.btn-contact-gold:hover { background-color: #5e5d5f; transform: translateY(-3px); transform: translateY(-3px);}
+.btn-contact-gold:hover { background-color: #5e5d5f; transform: translateY(-3px); }
 .btn-contact-gold:active { transform: translateY(-1px); }
 .mini-contact-grid { display: flex; gap: 25px; margin-top: 30px; }
 .mini-contact-grid a { font-size: 2rem; color: #708090; transition: all 0.3s ease; }
-.mini-contact-grid a:hover .fa-linkedin { color: #0077b5; }
-.mini-contact-grid a:hover .fa-instagram { color: #e4405f; }
-.mini-contact-grid a:hover .fa-youtube { color: #ff0000; }
+.mini-contact-grid .is-linkedin:hover { color: #0077b5; }
+.mini-contact-grid .is-instagram:hover { color: #e4405f; }
+.mini-contact-grid .is-youtube:hover { color: #ff0000; }
 
 
 .alert {
@@ -103,11 +109,13 @@
     background-color: #f2dede;
     border-color: #ebccd1;
 }
-@media (max-width: 768px) {
-    .contact-split-layout { flex-direction: column; gap: 40px; text-align: center; }
-    .contact-form-panel { width: 100%; max-width: 500px; }
-    contact-info-panel { text-align: center; }
-}
 @media (max-width: 1024px) {
     .contact-split-layout { gap: 50px; padding: 0 20px; }
+}
+@media (max-width: 768px) {
+    .contact-split-layout { flex-direction: column; align-items: center; gap: 40px; padding: 20px 0 0; }
+    .contact-form-panel { width: 100%; max-width: 500px; }
+    .contact-info-panel { text-align: center; }
+    .mini-contact-grid { justify-content: center; }
+    .contact-form-panel { padding: 40px 24px; }
 }

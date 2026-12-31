@@ -1,13 +1,9 @@
-import logging
-from flask import Blueprint
-from flask import render_template
-from app.utils.extensions import load_markdown
+from flask import Blueprint, current_app, render_template
 
 about_bp = Blueprint('about', __name__)
 
-log = logging.getLogger(__name__)
 
-@about_bp.route("/about")
+@about_bp.route('/about')
 def index():
-    content = load_markdown('about')
+    content = current_app.extensions['content']['pages']['about']
     return render_template('about.html', content=content)

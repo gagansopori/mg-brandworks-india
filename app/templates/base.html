@@ -1,48 +1,53 @@
+{% macro social_links() %}
+<div class="social-links">
+    {% for name, label in [('instagram', 'Instagram'), ('youtube', 'YouTube'), ('linkedin', 'LinkedIn')] if site.social[name] %}
+    <a href="{{ site.social[name] }}" class="social-icon" target="_blank" rel="noopener" aria-label="{{ label }}">{{ brand_icon(name) }}</a>
+    {% endfor %}
+</div>
+{% endmacro %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="IE=edge" http-equiv="X-UA-Compatible">
-    <meta content="MG Brandworks India | Let's bring your brand to life." name="description">
+    <meta content="{{ site.brand.name }} | {{ site.brand.tagline }}" name="description">
 
-    <title>{% block title %}MG Brandworks India&trade;{% endblock %}</title>
+    <title>{% block title %}{{ site.brand.name }}&trade;{% endblock %}</title>
 
+    <link href="{{ url_for('static', filename='images/mgb_logo.jpeg') }}" rel="icon">
     <link href="{{ url_for('static', filename='css/base.css') }}" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
     {% block extra_css %}{% endblock %}
 </head>
-<body>
-    <nav>
+<body class="{% block body_class %}{% endblock %}">
+    <nav aria-label="Main">
         <div class="nav-container">
             <div class="nav-left">
                 <a href="{{ url_for('home.index') }}" class="brand-link">
-<!--                    <span class="brand-text">MG Brandworks India&trade;</span>-->
-                    <img alt="MG Logo" src="{{ url_for('static', filename='images/mgb_logo.jpeg') }}" class="mobile-logo brand-logo">
+                    <img alt="{{ site.brand.name }} home" src="{{ url_for('static', filename='images/mgb_logo.jpeg') }}" class="brand-logo">
                 </a>
             </div>
 
-            <div class="nav-center">
-                <ul class="nav-links" id="nav-links">
-<!--                    <li><a href="{{ url_for('home.index') }}">Home</a></li>-->
+            <!-- One menu: a centered row on laptop, the burger panel on mobile -->
+            <div class="nav-center" id="site-menu">
+                <ul class="nav-links">
                     <li><a href="{{ url_for('about.index') }}">About</a></li>
-                    <li><a href="{{ url_for('projects.index') }}">Services</a></li>
+                    <li><a href="{{ url_for('projects.index') }}">Projects</a></li>
                     <li><a href="{{ url_for('contact.index') }}">Contact</a></li>
                 </ul>
+                <div class="menu-socials">{{ social_links() }}</div>
             </div>
 
             <div class="nav-right">
-                <div class="social-links">
-                    <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
-                </div>
-                <div class="burger-menu" id="burger-menu">
+                <div class="header-socials">{{ social_links() }}</div>
+                {% if site.instagram_dm %}
+                <!-- Mobile only: one tap to message on Instagram -->
+                <a href="{{ site.instagram_dm }}" class="social-icon header-dm" target="_blank" rel="noopener" aria-label="Message us on Instagram">{{ brand_icon('instagram') }}</a>
+                {% endif %}
+                <button type="button" class="burger-menu" id="burger-menu" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
                     <span></span>
                     <span></span>
                     <span></span>
-                </div>
+                </button>
             </div>
         </div>
     </nav>
@@ -52,22 +57,10 @@
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2026 MG&trade; Brandworks India. All Rights Reserved.</p>
+        <p>&copy; 2026 {{ site.brand.name }}&trade;. All Rights Reserved.</p>
     </footer>
 
-    <script>
-        const burger = document.getElementById('burger-menu');
-        const navLinks = document.getElementById('nav-links');
-
-        if (burger) {
-            burger.addEventListener('click', () => {
-                navLinks.classList.toggle('active');
-                burger.classList.toggle('active');
-            });
-        }
-    </script>
-
+    <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
     {% block extra_js %}{% endblock %}
-
 </body>
 </html>

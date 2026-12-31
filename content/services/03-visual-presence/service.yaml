@@ -1,0 +1,11 @@
+# This service is still tentative
+stand_in: [title, highlights]
+
+title: Visual Presence
+tile_label: Visual Presence
+tint: peach
+summary: Designing cohesive visual elements that reflect your brand's personality and values.
+highlights:
+  - Logos and brand kits
+  - Templates
+  - Digital touchpoints

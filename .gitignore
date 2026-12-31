@@ -9,3 +9,9 @@
 venv/
 *.pyc
 __pycache__/
+
+.env
+secrets.json
+.venv/
+.pytest_cache/
+logs/
