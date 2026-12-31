@@ -1,10 +1,65 @@
 /* Home sections that had no styles yet: services, quick-pick tiles, and every
    second team member. Nothing here restyles what home.css already covers. */
 
+/* PASTELS: --tint is the pastel, --edge the deeper shade on the tile's side */
+.tint-azure { --tint: #cdeff5; --edge: #37cae3; }
+.tint-gold  { --tint: #ffedc2; --edge: #ffcc05; }
+.tint-peach { --tint: #ffdfc4; --edge: #fb8500; }
+.tint-mint  { --tint: #d3f0dd; --edge: #4fb477; }
+.tint-lilac { --tint: #e3dcf7; --edge: #9279d6; }
+.tint-rose  { --tint: #fbd9df; --edge: #e4738a; }
+
 /* EVERY SECOND TEAM MEMBER: photo left, text right, colors swapped */
 .flipped { background-color: var(--muted-beige); }
 .flipped .personnel-name { color: var(--muted-azure); }
 .flipped .brand-position, .flipped .about-brief { color: var(--brand-slate); }
 @media (min-width: 993px) {
     .flipped { flex-direction: row-reverse; }
+}
+
+/* SERVICES */
+.home-services { background-color: var(--muted-beige); color: var(--brand-slate); padding: 100px 5%; }
+.flipped + .home-services { background-color: var(--white); }
+
+.services-heading {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2.2rem, 7vw, 3.5rem);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--muted-azure);
+    margin: 0 0 60px;
+}
+.services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 60px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.service-card { flex: 0 1 calc((100% - 100px) / 3); }
+.service-symbol {
+    width: 150px; height: 150px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background-color: var(--tint);
+}
+.service-symbol img { width: 76px; }
+.service-title { font-size: 1.35rem; font-weight: 600; margin: 26px 0 10px; }
+.service-description { line-height: 1.6; margin: 0; }
+.service-highlights { margin: 18px 0 0; padding: 0; list-style: none; line-height: 1.5; }
+.service-highlights li { padding: 8px 0; border-top: 1px solid rgba(44, 44, 46, 0.15); }
+
+/* PHONES: icon left, text right */
+@media (max-width: 768px) {
+    .home-services { padding: 70px 6%; }
+    .services-heading { margin-bottom: 40px; }
+    .services-grid { flex-direction: column; gap: 44px; }
+    .service-card { display: flex; gap: 20px; }
+    .service-symbol { flex: none; width: 84px; height: 84px; }
+    .service-symbol img { width: 44px; }
+    .service-title { font-size: 1.2rem; margin: 0 0 8px; }
 }

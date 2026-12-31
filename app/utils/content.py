@@ -4,10 +4,12 @@ from pathlib import Path
 import yaml
 
 CONTENT_DIR = Path(__file__).resolve().parents[2] / 'content'
+TINTS = ('azure', 'gold', 'peach', 'mint', 'lilac', 'rose')
 
 # Required fields and their longest length, as agreed in UX-Spec.md
 BRAND = {'name': 30, 'tagline': 60}
 MEMBER = {'name': 40, 'roles': 40, 'bio': 220}
+SERVICE = {'title': 30, 'tile_label': 18, 'tint': 10, 'summary': 140}
 
 
 class ContentError(ValueError):
@@ -23,8 +25,9 @@ class SiteContent:
         self.brand = self._check(site.get('brand'), BRAND, path)
 
         self.team = [self._load_member(folder) for folder in self._folders('team')]
+        self.services = [self._load_service(folder) for folder in self._folders('services')]
         # The only files from the content folder that visitors can open
-        self.images = {m['portrait'] for m in self.team}
+        self.images = {m['portrait'] for m in self.team} | {s['symbol'] for s in self.services}
 
     def _load_member(self, folder):
         path = folder / 'member.yaml'
@@ -34,6 +37,19 @@ class SiteContent:
         member['portrait_alt'] = data.get('portrait_alt') or f"Portrait of {member['name']}"
         member['linkedin'] = data.get('linkedin')
         return member
+
+    def _load_service(self, folder):
+        path = folder / 'service.yaml'
+        data = self._read(path)
+        service = self._check(data, SERVICE, path)
+        if service['tint'] not in TINTS:
+            raise ContentError(f"{path}: 'tint' must be one of {', '.join(TINTS)}.")
+        service['highlights'] = data.get('highlights') or []
+        if len(service['highlights']) > 3 or any(len(str(h)) > 40 for h in service['highlights']):
+            raise ContentError(f"{path}: 'highlights' takes up to 3 lines of 40 characters.")
+        service['slug'] = folder.name[3:]
+        service['symbol'] = self._image(folder, 'symbol.svg')
+        return service
 
     @staticmethod
     def _read(path):
