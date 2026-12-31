@@ -6,14 +6,15 @@ Home | MG Brandworks India&trade;
 
 {% block extra_css %}
     <link href="{{ url_for('static', filename='css/home.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/home-sections.css') }}" rel="stylesheet">
 {% endblock %}
 
 {% block body %}
 <!-- 1. Landing + Intro -->
 <section class="home-landing">
     <div class="landing-content">
-        <h1 class="brand-name">MG<br>BRANDWORKS<br>INDIA&trade;</h1>
-        <h3 class="tagline">let's bring your brand to life...</h3>
+        <h1 class="brand-name">{{ site.brand.name|upper|replace(' ', '<br>'|safe) }}&trade;</h1>
+        <h3 class="tagline">{{ site.brand.tagline }}</h3>
         <div class="hero-buttons">
                 <a href="{{ url_for('projects.index') }}" class="cta-button btn-home-white">Let's Go!</a>
             </div>
@@ -21,18 +22,21 @@ Home | MG Brandworks India&trade;
 </section>
 
 <!-- 2. About the Founder + Team-->
-<section class="home-about">
+{% for member in site.team %}
+<section class="home-about {{ 'flipped' if loop.index is even }}">
     <div class="hero-left">
         <div class="hero-title-area">
-            <h2 class="personnel-name">Manasi Gaur</h2>
-            <h2 class="brand-position">founder, ceo, lead-designer</h2>
+            <h2 class="personnel-name">{{ member.name }}</h2>
+            <h2 class="brand-position">{{ member.roles }}</h2>
         </div>
 
         <div class="hero-subtitle-area">
             <p class="about-brief">
-                Expertise in enterprise microservices and minimalist e-ink interface design,
-                blending technical precision with aesthetic clarity.
+                {{ member.bio }}
             </p>
+            {% if member.linkedin %}
+            <a href="{{ member.linkedin }}" class="social-icon" target="_blank" rel="noopener" aria-label="{{ member.name }} on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            {% endif %}
             <div class="hero-buttons">
                 <a href="{{ url_for('about.index') }}" class="cta-button btn-home-azure">Learn More</a>
             </div>
@@ -41,48 +45,62 @@ Home | MG Brandworks India&trade;
 
     <div class="hero-right">
         <div class="portrait-box">
-            <img src="{{ url_for('static', filename='images/founder.png') }}" alt="Founder" class="portrait-img">
+            <img src="{{ url_for('home.content_image', filename=member.portrait) }}" alt="{{ member.portrait_alt }}" class="portrait-img">
         </div>
     </div>
 </section>
+{% endfor %}
 
 <!-- 3. Services Overview -->
 <section class="home-services">
     <h2 class="services-heading">Our Services</h2>
     <div class="services-grid">
+        {% for service in site.services %}
         <div class="service-card">
-            <h3 class="service-title">Brand Strategy</h3>
-            <p class="service-description">
-                Crafting unique brand identities that resonate with your audience and drive engagement.
-            </p>
+            <div class="service-symbol tint-{{ service.tint }}">
+                <img src="{{ url_for('home.content_image', filename=service.symbol) }}" alt="">
+            </div>
+            <div class="service-text">
+                <h3 class="service-title">{{ service.title }}</h3>
+                <p class="service-description">{{ service.summary }}</p>
+                {% if service.highlights %}
+                <ul class="service-highlights">
+                    {% for highlight in service.highlights %}<li>{{ highlight }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+            </div>
         </div>
-        <div class="service-card">
-            <h3 class="service-title">Visual Identity</h3>
-            <p class="service-description">
-                Designing cohesive visual elements that reflect your brand's personality and values.
-            </p>
-        </div>
-        <div class="service-card">
-            <h3 class="service-title">Digital Presence</h3>
-            <p class="service-description">
-                Building impactful online platforms that enhance your brand's visibility and reach.
-            </p>
-        </div>
+        {% endfor %}
     </div>
 </section>
 
 <!-- 4. Contact / Call to Action -->
 <section class="home-contact">
     <div class="contact-content">
-        <h2 class="section-heading">Ready to Start?</h2>
-        <p class="lorem-text">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus,
-            luctus nec ullamcorper mattis, pulvinar dapibus leo.
-        </p>
+        <h2 class="section-heading">{{ site.cta.heading }}</h2>
+        <p class="lorem-text">{{ site.cta.text }}</p>
         <div class="hero-buttons">
-            <a href="{{ url_for('contact.index') }}" class="cta-button btn-home-gold">Book an Appointment</a>
+            <a href="{{ url_for('contact.index') }}" class="cta-button btn-home-gold">Let's Talk</a>
         </div>
     </div>
+</section>
+
+<!-- Quick picks: each tile opens Contact for that service -->
+<section class="home-picks">
+    <p class="tiles-label">or pick what you need</p>
+    <div class="tiles">
+        {% for service in site.services[:3] %}
+        <a href="{{ url_for('contact.index', service=service.slug, _anchor='contact-form') }}" class="tile tint-{{ service.tint }}" aria-label="Ask about {{ service.title }}">
+            <span class="tile-face">
+                <img src="{{ url_for('home.content_image', filename=service.symbol) }}" alt="">
+                <span class="tile-label">{{ service.tile_label }}</span>
+            </span>
+        </a>
+        {% endfor %}
+    </div>
+    {% if site.instagram_dm %}
+    <a href="{{ site.instagram_dm }}" class="dm-link" target="_blank" rel="noopener">or DM us on Instagram</a>
+    {% endif %}
 </section>
 
 

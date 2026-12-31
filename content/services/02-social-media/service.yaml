@@ -1,0 +1,10 @@
+# Limits: title 30, tile_label 18, summary 140, highlights up to 3 lines of 40 characters
+# tint: azure, gold, peach, mint, lilac or rose. The highlights are stand-in wording.
+title: Social Media Management
+tile_label: Social Media
+tint: azure
+summary: Planning, creating and running your social channels so your brand stays consistent and active.
+highlights:
+  - Content calendar
+  - Post design
+  - Growth reports

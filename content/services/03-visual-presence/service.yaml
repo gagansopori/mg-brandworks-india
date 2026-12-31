@@ -1,0 +1,10 @@
+# Limits: title 30, tile_label 18, summary 140, highlights up to 3 lines of 40 characters
+# tint: azure, gold, peach, mint, lilac or rose. The highlights are stand-in wording.
+title: Visual Presence
+tile_label: Visual Presence
+tint: peach
+summary: Designing cohesive visual elements that reflect your brand's personality and values.
+highlights:
+  - Logos and brand kits
+  - Templates
+  - Digital touchpoints
