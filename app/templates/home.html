@@ -77,15 +77,30 @@ Home | MG Brandworks India&trade;
 <!-- 4. Contact / Call to Action -->
 <section class="home-contact">
     <div class="contact-content">
-        <h2 class="section-heading">Ready to Start?</h2>
-        <p class="lorem-text">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus,
-            luctus nec ullamcorper mattis, pulvinar dapibus leo.
-        </p>
+        <h2 class="section-heading">{{ site.cta.heading }}</h2>
+        <p class="lorem-text">{{ site.cta.text }}</p>
         <div class="hero-buttons">
-            <a href="{{ url_for('contact.index') }}" class="cta-button btn-home-gold">Book an Appointment</a>
+            <a href="{{ url_for('contact.index') }}" class="cta-button btn-home-gold">Let's Talk</a>
         </div>
     </div>
+</section>
+
+<!-- Quick picks: each tile opens Contact for that service -->
+<section class="home-picks">
+    <p class="tiles-label">or pick what you need</p>
+    <div class="tiles">
+        {% for service in site.services[:3] %}
+        <a href="{{ url_for('contact.index', service=service.slug, _anchor='contact-form') }}" class="tile tint-{{ service.tint }}" aria-label="Ask about {{ service.title }}">
+            <span class="tile-face">
+                <img src="{{ url_for('home.content_image', filename=service.symbol) }}" alt="">
+                <span class="tile-label">{{ service.tile_label }}</span>
+            </span>
+        </a>
+        {% endfor %}
+    </div>
+    {% if site.instagram_dm %}
+    <a href="{{ site.instagram_dm }}" class="dm-link" target="_blank" rel="noopener">or DM us on Instagram</a>
+    {% endif %}
 </section>
 
 

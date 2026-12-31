@@ -8,6 +8,7 @@ TINTS = ('azure', 'gold', 'peach', 'mint', 'lilac', 'rose')
 
 # Required fields and their longest length, as agreed in UX-Spec.md
 BRAND = {'name': 30, 'tagline': 60}
+CTA = {'heading': 40, 'text': 160}
 MEMBER = {'name': 40, 'roles': 40, 'bio': 220}
 SERVICE = {'title': 30, 'tile_label': 18, 'tint': 10, 'summary': 140}
 
@@ -23,6 +24,10 @@ class SiteContent:
         path = CONTENT_DIR / 'site.yaml'
         site = self._read(path)
         self.brand = self._check(site.get('brand'), BRAND, path)
+        self.cta = self._check(site.get('cta'), CTA, path)
+        # ig.me opens a direct message, in the app on phones
+        instagram = site.get('instagram')
+        self.instagram_dm = instagram and 'https://ig.me/m/' + instagram.rstrip('/').split('/')[-1]
 
         self.team = [self._load_member(folder) for folder in self._folders('team')]
         self.services = [self._load_service(folder) for folder in self._folders('services')]

@@ -2,3 +2,11 @@
 brand:
   name: MG Brandworks India
   tagline: let's bring your brand to life...
+
+# Leave blank to hide the "DM us on Instagram" link
+instagram: https://www.instagram.com/mg.brandworks.ind/
+
+# Stand-in wording, to be confirmed
+cta:
+  heading: Let's grow your brand
+  text: Tell us about your brand. We reply within 48 hours.
